@@ -72,7 +72,7 @@ async function submitToGoogle(action, fields, messageId, successMessage) {
 
   const result = await checkSubmission(requestId);
   const confirmation = result.message || successMessage || "Saved!";
-  if (messageId) setMessage(messageId, confirmation);
+  if (messageId && $(messageId)) setMessage(messageId, confirmation);
   showToast(confirmation);
   return result;
 }
